@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-layout single-card">
+        <div class="container">
+            <div class="header">
+                <h2>ポモドーロタイマー</h2>
+
+            </div>
+            <div class="progress-ring">
+                <svg width="180" height="180" viewBox="0 0 150 150" class="progress-svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#8b6ef6" />
+                            <stop offset="100%" stop-color="#6b63d9" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="progress-ring__bg" cx="75" cy="75" r="65" stroke-width="18" fill="none"></circle>
+                    <circle class="progress-ring__inner" cx="75" cy="75" r="52" fill="#ffffff"></circle>
+                    <circle class="progress-ring__progress" cx="75" cy="75" r="65" stroke-width="18" fill="none" stroke-linecap="round" transform="rotate(-90 75 75)" stroke="url(#ringGradient)"></circle>
+                </svg>
+                <div class="timer">25:00</div>
+            </div>
+            <div class="btns">
+                <button class="btn-start">開始</button>
+                <button class="btn-reset">リセット</button>
+                <button class="btn-settings" aria-label="設定">⚙</button>
+            </div>
+
+            <div class="settings-panel" role="dialog" aria-hidden="true">
+                <label>作業時間（分）: <input class="input-work" type="number" value="25" min="1"></label>
+                <label>休憩時間（分）: <input class="input-break" type="number" value="5" min="1"></label>
+                <label>自動切替: <input class="input-autoswitch" type="checkbox" checked></label>
+                <div><button class="settings-save">保存</button></div>
+            </div>
+
+            <div class="progress-card inside">
+                <h3>今日の進捗</h3>
+                <div class="progress-row">
+                    <div class="progress-item">
+                        <div class="value progress-completed-count">0</div>
+                        <div class="label">完了</div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="value progress-total-time">0分</div>
+                        <div class="label">集中時間</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='timer.js') }}"></script>
